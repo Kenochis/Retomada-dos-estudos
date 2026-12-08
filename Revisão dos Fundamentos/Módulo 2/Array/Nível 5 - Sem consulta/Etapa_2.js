@@ -32,7 +32,7 @@ produtosDisponiveis.sort((a, b) => {
 // 3
 let nomeDosProdutosAbaixoDe500 = [];
 
-for (const produto of produtosDisponiveis) {
+for (const produto of produtos) {
     if (produto.preco < 500) {
         nomeDosProdutosAbaixoDe500.push(produto.nome);
     }
@@ -40,7 +40,7 @@ for (const produto of produtosDisponiveis) {
 
 // 4
 let valorMaisCaro = 0;
-let produtoMaisCaro = [];
+let produtoMaisCaro = null;
 
 for (const produto of produtosDisponiveis) {
     if (produto.preco > valorMaisCaro) {
@@ -50,7 +50,7 @@ for (const produto of produtosDisponiveis) {
 }
 
 // 5
-const produtosDeCategoriaAudio = produtosDisponiveis.filter((p) => {
+const produtosDeCategoriaAudio = produtos.filter((p) => {
     return p.categoria === "Áudio";
 });
 
@@ -64,7 +64,23 @@ const verificandoProdutoSemEstoque = produtos.some((p) => {
 });
 
 // 7
+const produtosPerifericos = produtos.filter((p) => {
+    return p.categoria === "Periféricos";
+});
 
-console.log(verificandoProdutoSemEstoque)
+const perifericosComDesconto = produtosPerifericos.map((p) => {
+    const precoOriginal = p.preco;
+    const desconto = (precoOriginal / 100) * 10;
+    const precoComDesconto = precoOriginal - desconto;
 
-// Falta Terminar...
+    return { 
+        nome: p.nome, 
+        preco: precoComDesconto, 
+        estoque: p.estoque, 
+        categoria: p.categoria 
+    };
+});
+
+console.log(perifericosComDesconto)
+
+// Concluido
