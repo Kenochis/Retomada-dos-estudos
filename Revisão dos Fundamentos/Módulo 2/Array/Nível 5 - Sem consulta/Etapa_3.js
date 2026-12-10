@@ -1,12 +1,12 @@
 /*  Minha missão
-    1. Crie um novo array contendo somente os alunos ativos. -> (filter)
-    2. Calcule a média de cada aluno e crie novos objetos contendo nome, media e ativo. -> (for..of + map)
-    3. Crie um array contendo somente os alunos com média igual ou superior a 7. -> (filter)
-    4. Organize os alunos da maior para a menor média. -> (slice + sort)
-    5. Encontre o aluno com a maior média. -> (sort + find)
-    6. Verifique se todos os alunos ativos possuem média igual ou superior a 6. -> (filter + every)
-    7. Verifique se existe algum aluno com média inferior a 5. -> (some)
-    8. Crie um array contendo somente os nomes dos alunos aprovados. -> (map)
+    1. Crie um novo array contendo somente os alunos ativos. 
+    2. Calcule a média de cada aluno e crie novos objetos contendo nome, media e ativo. 
+    3. Crie um array contendo somente os alunos com média igual ou superior a 7. 
+    4. Organize os alunos da maior para a menor média. 
+    5. Encontre o aluno com a maior média. 
+    6. Verifique se todos os alunos ativos possuem média igual ou superior a 6. 
+    7. Verifique se existe algum aluno com média inferior a 5. 
+    8. Crie um array contendo somente os nomes dos alunos aprovados. 
 
     9. Crie uma classificação dos alunos ativos, mostrando:
         1. Posição no ranking.
@@ -74,7 +74,7 @@ const verificandoMediaDosAlunosAtivos = alunosAtivosComMedia.every((aluno) => {
 });
 
 // 7
-const verificandoAlunoAtivoComMediaBaixa = alunosAtivosComMedia.some((aluno) => {
+const verificandoAlunoComMediaBaixa = alunosComMedia.some((aluno) => {
     return aluno.media < 5;
 });
 
@@ -84,8 +84,22 @@ const nomeDosAprovados = alunosComMediaPositiva.map((aluno) => {
 });
 
 // 9
+const copiaDosAlunosAtivos = alunosAtivosComMedia.slice(0, alunosAtivosComMedia.length);
 
+copiaDosAlunosAtivos.sort((a, b) => {
+    return b.media - a.media;
+});
 
-console.log(nomeDosAprovados);
+const rankingsDosAlunosAtivos = copiaDosAlunosAtivos.map((alunosM, index) => {
+    let classificacao = index + 1;
+    
+    return {
+        Ranking: classificacao,
+        Aluno: alunosM.nome,
+        Media: alunosM.media
+    }
+});
 
-// Falta Terminar...
+console.log(rankingsDosAlunosAtivos);
+
+// Concluido

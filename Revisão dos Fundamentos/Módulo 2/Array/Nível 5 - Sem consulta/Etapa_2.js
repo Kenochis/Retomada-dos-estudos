@@ -1,12 +1,12 @@
 /*  Minha missão
 
-    1. Crie um novo array contendo somente os produtos disponíveis em estoque. -> (filter)
-    2. Organize esses produtos do mais caro para o mais barato. -> (sort)
-    3. Crie um array contendo somente os nomes dos produtos que custam menos de R$ 500. -> (forEach)
-    4. Encontre o produto mais caro. -> (for..of)
-    5. Verifique se todos os produtos da categoria "Áudio" custam menos de R$ 500. -> (every)
-    6. Verifique se existe algum produto sem estoque. -> (some)
-    7. Crie um novo array com os produtos da categoria "Periféricos" e aplique um desconto de 10% no preço de cada um, sem alterar o array original. -> (map + filter)
+    1. Crie um novo array contendo somente os produtos disponíveis em estoque. 
+    2. Organize esses produtos do mais caro para o mais barato. 
+    3. Crie um array contendo somente os nomes dos produtos que custam menos de R$ 500. 
+    4. Encontre o produto mais caro. 
+    5. Verifique se todos os produtos da categoria "Áudio" custam menos de R$ 500. 
+    6. Verifique se existe algum produto sem estoque. 
+    7. Crie um novo array com os produtos da categoria "Periféricos" e aplique um desconto de 10% no preço de cada um, sem alterar o array original. 
 */
 
 const produtos = [
