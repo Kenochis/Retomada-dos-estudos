@@ -71,7 +71,7 @@ const verificandoFuncionariosInativos = funcionarios.some((funcio) => {
 // 8
 const funcionariosSelecionadosPorSalario = funcionarios.filter((funcio) => {
     return funcio.salario < 4000;
-});
+}).map((funcio) => funcio.nome);
 
 // 9
 const aumentoSalarialDosFuncionariosAtivos = [...funcionariosAtivos].map((funcio) => {
