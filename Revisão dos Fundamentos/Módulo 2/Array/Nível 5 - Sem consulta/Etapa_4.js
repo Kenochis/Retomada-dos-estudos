@@ -29,7 +29,74 @@ const funcionarios = [
     { nome: "Fernanda", salario: 3100, departamento: "TI", ativo: true }
 ];
 
-// 1 -> (filter)
+// 1
+const funcionariosAtivos = funcionarios.filter((funcio) => {
+    return funcio.ativo; // apenas selecionar um item boleano já mostra os true.
+});
 
+// 2
+const novaEstruturaDeFuncionarios = funcionarios.map((funcio) => {
+    return {
+        nome: funcio.nome,
+        salario: funcio.salario,
+        departamento: funcio.departamento
+    };
+});
 
-// Faltar continuar...
+// 3
+const funcionariosTI = funcionarios.filter((funcio) => {
+    return funcio.departamento === "TI";
+});
+
+// 4
+const ordemDecrescenteDosSalariosDeFuncionarios = funcionarios.slice(0, funcionarios.length);
+
+ordemDecrescenteDosSalariosDeFuncionarios.sort((a, b) => {
+    return b.salario - a.salario;
+});
+
+// 5 - Método simples copiar, ordenar em ordem decrescente e pegar o maior salario.
+const maiorSalario = [...funcionarios].sort((a, b) => b.salario - a.salario)[0];
+
+// 6
+const verificandoSalariosDosFuncionariosAtivos = funcionariosAtivos.every((funcio) => {
+    return funcio.salario > 2000;
+});
+
+// 7
+const verificandoFuncionariosInativos = funcionarios.some((funcio) => {
+    return funcio.ativo === false && funcio.salario > 5000;
+});
+
+// 8
+const funcionariosSelecionadosPorSalario = funcionarios.filter((funcio) => {
+    return funcio.salario < 4000;
+});
+
+// 9
+const aumentoSalarialDosFuncionariosAtivos = [...funcionariosAtivos].map((funcio) => {
+    const salario = funcio.salario;
+    const valorDoAcrescimo = (salario / 100) * 10;
+    const salarioFinal = salario + valorDoAcrescimo;
+
+    return {
+        nome: funcio.nome,
+        salario: salarioFinal,
+        departamento: funcio.departamento,
+        ativo: funcio.ativo
+    };
+});
+
+// 10
+const rankingDosFuncionariosAtivos = [...aumentoSalarialDosFuncionariosAtivos].sort((a, b) => b.salario - a.salario).map((funcio, posicao) => {
+    let classificacao = posicao + 1;
+    
+    return {
+        Ranking: classificacao,
+        nome: funcio.nome,
+        departamento: funcio.departamento,
+        salario: funcio.salario
+    };
+});
+
+// Concluido >>>>>
